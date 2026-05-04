@@ -75,15 +75,15 @@ export const TaskList = () => {
   return (
     <div className='container'>
       <TaskForm
-        onSubmit={handleTaskCreation}
         userInput={userInput}
         editing={editing}
+        onSubmit={handleTaskCreation}
         setUserInput={setUserInput}
       />
-      <table>
+      <table className='table-zebra table-pin-rows w-full'>
         <thead>
-          <tr>
-            <th>Task</th>
+          <tr className='bg-primary p-2 text-center'>
+            <th colSpan={2}>Task</th>
             <th>Date Created</th>
             <th>Time Created</th>
             <th>Status</th>
@@ -94,8 +94,8 @@ export const TaskList = () => {
           {tasks.map((task) => (
             <TaskItem
               key={task.id}
-              setTasks={setTasks}
               task={task}
+              setTasks={setTasks}
               onDelete={handleDelete}
               onUpdate={initiateUpdate}
               onToggle={handleToggleCompletion}
